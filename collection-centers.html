@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REEVA | Collections Centers</title>
+  <meta name="description" content="Walk into the REEVA closet: upcycled jackets, tops, skirts and jeans made from clothes donated at our collection centers.">
+  <meta name="theme-color" content="#cb1b03">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="REEVA">
+  <meta property="og:title" content="REEVA | Collections Centers">
+  <meta property="og:description" content="Walk into the REEVA closet: upcycled jackets, tops, skirts and jeans made from clothes donated at our collection centers.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="costura/costura.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/collection-center.css">
+  <link rel="stylesheet" href="css/marketplace.css">
+  <link rel="stylesheet" href="css/about-reeva.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/info.css">
+</head>
+<body data-page="collections">
+  <!-- El navbar, el footer, la bolsa y la vista rápida los crean js/navbar.js y js/components.js (una sola vez para todo el sitio) -->
+<main class="page" id="collections" data-title="Collections Centers">
+  <!-- ====== EL CLOSET ====== -->
+  <section class="closet" id="closet" aria-label="REEVA closet">
+    <img src="img/shared/logo.webp" alt="REEVA" class="closet__logo">
+    <div class="closet__rod" aria-hidden="true"><span></span></div>
+
+    <!-- las prendas se crean solas desde js/collection-centers.js -->
+    <div class="closet__rack" id="rack"></div>
+
+    <!-- etiquetas que cuelgan junto a la prenda abierta -->
+    <div class="tags" id="tags">
+      <button type="button" class="tag tag--blue"><b id="tagType">Top</b></button>
+      <button type="button" class="tag tag--red"><b id="tagMat">Denim</b></button>
+      <button type="button" class="tag tag--cream"><b>1/1</b></button>
+    </div>
+
+    <!-- info de la prenda abierta -->
+    <div class="info" id="info">
+      <h2 class="info__name" id="infoName"></h2>
+      <div class="info__toggle" role="group" aria-label="View">
+        <button type="button" class="on" id="btnFront">FRONT</button>
+        <button type="button" id="btnStory">STORY</button>
+      </div>
+      <p class="info__made" id="infoMade"></p>
+    </div>
+
+    <button type="button" class="closet__arrow closet__arrow--l" id="arrL" aria-label="Previous">&#8249;</button>
+    <button type="button" class="closet__arrow closet__arrow--r" id="arrR" aria-label="Next">&#8250;</button>
+    <button type="button" class="closet__back" id="btnBack">&larr; back to the rack</button>
+
+    <!-- pie del closet -->
+    <div class="closet__foot" id="foot">
+      <p><b id="count">8</b> upcycled pieces from our collection centers · drag the rack · tap a garment to see its story</p>
+    </div>
+  </section>
+
+  <!-- ====== DEBAJO DEL CLOSET ====== -->
+  <section class="below">
+    <div class="wrap below__grid">
+      <div class="below__copy">
+        <span class="eyebrow">Collections Centers</span>
+        <h2 class="h-l">Every hanger here<br>started as a donation.</h2>
+        <p class="lead">This closet shows the kind of pieces our designers make from the clothes people drop at our collection centers: jackets, tops, skirts, dresses and jeans — each one rebuilt by hand.</p>
+        <div class="below__ctas">
+          <a href="about-reeva.html#donate" class="btn">Donate your clothes <span class="arr">&rarr;</span></a>
+          <a href="index.html#how" class="btn btn--ghost">How it works</a>
+        </div>
+      </div>
+      <figure class="below__photo"><img src="img/marketplace/modelo-conjunto.webp" alt="Model wearing an upcycled denim top and mini skirt"></figure>
+    </div>
+  </section>
+
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="costura/costura.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/counters.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/collection-centers.js"></script>
+</body>
+</html>
