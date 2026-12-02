@@ -41,8 +41,3 @@ REEVA/
 ├── img/                ← fotos en WebP + favicon
 └── tools/optimizar-imagenes.py  ← convierte nuevas imágenes a WebP
 ```
-2. **Collections Centers**: abrir una prenda y ver su historia.
-3. **Marketplace → Checkout**: filtrar, guardar un favorito, añadir una pieza y completar el pedido.
-4. **About**: formulario de donación.
-
-Respaldo: video de la demo + copia local del repositorio (carpeta o .zip) por si falla el internet.
