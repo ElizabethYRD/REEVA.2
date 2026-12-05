@@ -105,6 +105,8 @@
   function openPost(id) {
     const p = POSTS.find(x => x.id === id);
     openId = id;
+    window.reevaPost = id;
+    document.dispatchEvent(new CustomEvent('reeva:post'));
     document.getElementById('rMeta').textContent = `${p.cat} · ${p.date} · ${p.mins} min read`;
     document.getElementById('rTitle').textContent = p.title;
     document.getElementById('rImg').innerHTML = media(p);
@@ -113,7 +115,7 @@
     reader.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
-  function closePost() { reader.classList.remove('open'); document.body.style.overflow = ''; }
+  function closePost() { window.reevaPost = null; document.dispatchEvent(new CustomEvent('reeva:post')); reader.classList.remove('open'); document.body.style.overflow = ''; }
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-post]');
     if (c) openPost(c.dataset.post);

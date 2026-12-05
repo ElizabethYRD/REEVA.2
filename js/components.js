@@ -47,7 +47,7 @@ footer.innerHTML = `
       <div>
         <h4>Follow us</h4>
         <div class="footer__social">
-          ${['instagram', 'tiktok', 'facebook', 'youtube', 'x', 'linkedin'].map(k => `<a href="beta.html?feature=${SOCIAL[k]}" aria-label="${SOCIAL[k]}">${ICONS[k]}</a>`).join('')}
+          ${['instagram', 'tiktok', 'facebook', 'youtube', 'x', 'linkedin'].map(k => `<a role="img" aria-label="${SOCIAL[k]}">${ICONS[k]}</a>`).join('')}
         </div>
       </div>
     </div>

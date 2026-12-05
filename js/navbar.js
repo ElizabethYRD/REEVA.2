@@ -65,6 +65,22 @@ loginOverlay.innerHTML = `
     <div class="login-modal__divider">OR CONTINUE WITH EMAIL</div>
 
     <form id="modalAuthForm" class="login-modal__form">
+      <label id="modalNameWrap" hidden>
+        Name
+        <input id="modalName" type="text" maxlength="60" autocomplete="name">
+      </label>
+
+      <fieldset class="role-pick" id="modalRoleWrap" hidden>
+        <legend>I want to join as</legend>
+        <label><input type="radio" name="modalRole" value="client"><span><b>Client</b><small>Share sketch ideas.</small></span></label>
+        <label><input type="radio" name="modalRole" value="designer"><span><b>Designer</b><small>Create and sell pieces.</small></span></label>
+      </fieldset>
+
+      <label id="modalStudioWrap" hidden>
+        Studio or brand name (optional)
+        <input id="modalStudio" type="text" maxlength="60" autocomplete="organization">
+      </label>
+
       <label>
         Email address
         <input id="modalEmail" type="email"
@@ -103,8 +119,6 @@ const modalMessage = document.getElementById("modalMessage");
 const modalTitle = document.getElementById("loginTitle");
 const modalSubtitle = document.getElementById("loginSubtitle");
 
-let modalIsRegistering = false;
-
 function openLoginModal() {
   loginOverlay.hidden = false;
   document.body.style.overflow = "hidden";
@@ -118,78 +132,22 @@ function closeLoginModal() {
   loginOpen.focus();
 }
 
-function setModalMode(registering) {
-  modalIsRegistering = registering;
-  modalLoginTab.classList.toggle("active", !registering);
-  modalSignupTab.classList.toggle("active", registering);
-  modalTitle.textContent = registering ? "Create your account" : "Welcome back";
-  modalSubtitle.textContent = registering
-    ? "Join the REEVA community"
-    : "Log in to your REEVA account";
-  modalSubmit.textContent = registering ? "Create account" : "Log in";
-  modalPassword.autocomplete = registering ? "new-password" : "current-password";
-  modalMessage.textContent = "";
-}
-
-loginOpen.addEventListener("click", openLoginModal);
 loginClose.addEventListener("click", closeLoginModal);
-modalLoginTab.addEventListener("click", () => setModalMode(false));
-modalSignupTab.addEventListener("click", () => setModalMode(true));
-
 loginOverlay.addEventListener("click", event => {
   if (event.target === loginOverlay) closeLoginModal();
 });
-
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !loginOverlay.hidden) closeLoginModal();
 });
 
-import("./auth.js").then(({ signInWithGoogle, registerWithEmail, loginWithEmail }) => {
-  modalGoogle.addEventListener("click", async () => {
-    modalMessage.textContent = "";
-    modalGoogle.disabled = true;
-
-    try {
-      await signInWithGoogle();
-      closeLoginModal();
-    } catch (error) {
-      modalMessage.textContent =
-        error.code === "auth/popup-closed-by-user"
-          ? "Google sign-in was cancelled."
-          : `Google sign-in failed (${error.code || "error"}).`;
-    } finally {
-      modalGoogle.disabled = false;
-    }
-  });
-
-  modalAuthForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    modalSubmit.disabled = true;
-    modalMessage.textContent = "";
-
-    try {
-      if (modalIsRegistering) {
-        await registerWithEmail(modalEmail.value.trim(), modalPassword.value);
-      } else {
-        await loginWithEmail(modalEmail.value.trim(), modalPassword.value);
-      }
-      closeLoginModal();
-    } catch (error) {
-      const messages = {
-        "auth/email-already-in-use": "This email already has an account.",
-        "auth/invalid-email": "Please enter a valid email.",
-        "auth/invalid-credential": "Incorrect email or password.",
-        "auth/weak-password": "Use at least 6 characters for your password.",
-        "auth/unauthorized-domain": "This domain is not authorized in Firebase."
-      };
-
-      modalMessage.textContent =
-        messages[error.code] || `Something went wrong (${error.code || "error"}).`;
-    } finally {
-      modalSubmit.disabled = false;
-    }
-  });
-}).catch(error => {
-  console.error("Could not load REEVA authentication:", error);
+// Cuentas, roles, prendas de diseñadores y buscador (módulos de Firebase)
+const loadError = error => {
+  console.error("Could not load REEVA accounts:", error);
   modalMessage.textContent = "Authentication could not be loaded. Please refresh.";
+  loginOpen.onclick = openLoginModal;
+};
+import("./account.js").catch(loadError);
+document.addEventListener("DOMContentLoaded", () => {
+  import("./community.js").catch(error => console.error("Could not load community features:", error));
+  if (document.body.dataset.page === "blog") import("./comments.js").catch(error => console.error("Could not load comments:", error));
 });

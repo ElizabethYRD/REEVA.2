@@ -66,10 +66,23 @@
           <option value="low">Price: low to high</option>
           <option value="high">Price: high to low</option>
           <option value="az">Name: A to Z</option>
+          <option value="za">Name: Z to A</option>
         </select>
       </div>
     </div>
   </div>
+
+  <!-- ====== COMUNIDAD: diseñadores, miembros y bocetos compartidos ====== -->
+  <section class="people">
+    <div class="wrap">
+      <div class="toolbar__chips" id="peopleChips">
+        <button type="button" class="chip" data-people="designer">Designers</button>
+        <button type="button" class="chip" data-people="client">Members</button>
+        <button type="button" class="chip" data-people="sketches">Sketches</button>
+      </div>
+      <div id="people" aria-live="polite"></div>
+    </div>
+  </section>
 
   <!-- ====== PRENDAS ====== -->
   <section class="shop">

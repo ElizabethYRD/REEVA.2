@@ -1,10 +1,10 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCFO1H1XxxG5mOsNhDFV3-Nl0xmZtGEJgOs",
+  apiKey: "AIzaSyCFOH1XxxG5mOsNhDFV3-Nl0xmZtGEJgOs",
   authDomain: "reeva-2a61c.firebaseapp.com",
   projectId: "reeva-2a61c",
   storageBucket: "reeva-2a61c.firebasestorage.app",

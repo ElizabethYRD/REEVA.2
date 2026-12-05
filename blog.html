@@ -74,6 +74,15 @@
       <h2 id="rTitle"></h2>
       <div class="reader__img" id="rImg"></div>
       <div class="reader__body" id="rBody"></div>
+      <section class="comments" aria-label="Comments">
+        <h3>Comments</h3>
+        <form id="cForm">
+          <textarea id="cText" maxlength="2000" rows="3" placeholder="Write a comment..." aria-label="Your comment"></textarea>
+          <p id="cNote"></p>
+          <button class="btn" type="submit" id="cPost">Post comment</button>
+        </form>
+        <div id="cList"></div>
+      </section>
       <button class="btn btn--ghost" id="rNext" type="button">Next story <span class="arr">&rarr;</span></button>
     </article>
   </div>

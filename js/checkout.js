@@ -18,10 +18,10 @@
     list.innerHTML = ids.map(id => {
       const p = findProduct(id);
       return `<li class="citem">
-        <img src="${productImg(p)}" alt="${p.name}">
-        <div><b>${p.name}</b><small>${CATS[p.cat]} · Size ${p.size}</small></div>
+        <img src="${productImg(p)}" alt="${escHtml(p.name)}">
+        <div><b>${escHtml(p.name)}</b><small>${CATS[p.cat]} · Size ${p.size}</small></div>
         <div class="citem__side"><span class="citem__price">$${p.price}</span>
-        <button class="citem__rm" type="button" data-rm="${p.id}" aria-label="Remove ${p.name}">Remove</button></div>
+        <button class="citem__rm" type="button" data-rm="${p.id}" aria-label="Remove ${escHtml(p.name)}">Remove</button></div>
       </li>`;
     }).join('');
     document.getElementById('cartTotal').textContent = '$' + ids.reduce((s, id) => s + findProduct(id).price, 0);

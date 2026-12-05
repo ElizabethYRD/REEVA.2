@@ -11,23 +11,26 @@ const store = {
   get() { try { return JSON.parse(localStorage.getItem('reeva-bag')) || []; } catch (e) { return this._mem || []; } },
   set(v) { this._mem = v; try { localStorage.setItem('reeva-bag', JSON.stringify(v)); } catch (e) {} }
 };
-let bag = store.get().filter(id => typeof findProduct === 'function' && findProduct(id));
+// Las prendas de diseñadores ("d-...") llegan después desde Firestore: se conservan hasta entonces
+const isDesignId = id => String(id).startsWith('d-');
+let bag = store.get().filter(id => typeof findProduct === 'function' && (findProduct(id) || isDesignId(id)));
+const shown = () => bag.filter(id => findProduct(id));
 function renderBag(bump) {
   const c = $('bagCount');
-  c.textContent = bag.length;
+  c.textContent = shown().length;
   if (bump) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
   const list = $('dList');
-  if (!bag.length) {
+  if (!shown().length) {
     list.innerHTML = '<li class="drawer__empty">Your bag is empty.<br>Every piece here is one of one, so don\'t wait too long.</li>';
   } else {
-    list.innerHTML = bag.map(id => {
+    list.innerHTML = shown().map(id => {
       const p = findProduct(id);
-      return `<li class="drawer__item"><img src="${productImg(p)}" alt="${p.name}"><div><b>${p.name}</b><small>$${p.price} · Size ${p.size}</small></div>
-              <button class="drawer__rm" data-rm="${p.id}" aria-label="Remove ${p.name}">&times;</button></li>`;
+      return `<li class="drawer__item"><img src="${productImg(p)}" alt="${escHtml(p.name)}"><div><b>${escHtml(p.name)}</b><small>$${p.price} · Size ${p.size}</small></div>
+              <button class="drawer__rm" data-rm="${p.id}" aria-label="Remove ${escHtml(p.name)}">&times;</button></li>`;
     }).join('');
   }
-  $('dTotal').textContent = '$' + bag.reduce((s, id) => s + findProduct(id).price, 0);
-  $('dCheckout').setAttribute('aria-disabled', bag.length ? 'false' : 'true');
+  $('dTotal').textContent = '$' + shown().reduce((s, id) => s + findProduct(id).price, 0);
+  $('dCheckout').setAttribute('aria-disabled', shown().length ? 'false' : 'true');
   document.dispatchEvent(new CustomEvent('reeva:bag'));   // avisa a checkout.js
 }
 function addToBag(id) {
@@ -44,7 +47,9 @@ function removeFromBag(id) { bag = bag.filter(x => x !== id); store.set(bag); re
 function clearBag() { bag = []; store.set(bag); renderBag(); }
 window.removeFromBag = removeFromBag;
 window.clearBag = clearBag;
-window.getBag = () => [...bag];
+window.getBag = () => shown();
+// Se llama cuando ya se cargaron las prendas publicadas: quita las que ya no existen
+window.syncBag = () => { bag = shown(); store.set(bag); renderBag(); };
 window.addToBag = addToBag;
 window.inBag = id => bag.includes(id);
 $('dList').addEventListener('click', e => {
@@ -53,7 +58,7 @@ $('dList').addEventListener('click', e => {
   removeFromBag(b.dataset.rm);
 });
 // Checkout es un enlace a checkout.html; con la bolsa vacía no hace nada
-$('dCheckout').addEventListener('click', e => { if (!bag.length) e.preventDefault(); });
+$('dCheckout').addEventListener('click', e => { if (!shown().length) e.preventDefault(); });
 function openLayer(el) { scrim.classList.add('open'); el.classList.add('open'); document.body.style.overflow = 'hidden'; }
 function closeLayers() {
   [scrim, modal, drawer].forEach(el => el.classList.remove('open'));
@@ -80,9 +85,19 @@ function quickView(id) {
   const mk = $('mMaker');
   mk.hidden = !p.maker;
   if (p.maker) mk.textContent = p.maker.n + ': “' + p.maker.note + '”';
+  if (p.ownerUid) {   // enlace al perfil público del diseñador
+    const a = document.createElement('a');
+    a.href = 'u.html?u=' + encodeURIComponent(p.ownerUid);
+    a.textContent = 'Designed by ' + p.designer;
+    mk.replaceChildren(a);
+    mk.hidden = false;
+  }
   const add = $('mAdd');
   add.innerHTML = inBag(id) ? 'In your bag ✓' : 'Add to bag <span class="arr">&rarr;</span>';
   add.onclick = () => { if (addToBag(id)) add.innerHTML = 'In your bag ✓'; };
+  const mine = !!p.ownerUid && window.reevaUser?.uid === p.ownerUid;
+  add.disabled = mine;
+  if (mine) add.textContent = 'This is your piece';
   openLayer(modal);
 }
 window.quickView = quickView;
@@ -111,13 +126,14 @@ window.productCard = p => `
     <span class="pcard__tile">
       ${p.isNew ? '<span class="pcard__badge">NEW DROP</span>' : ''}
       ${p.oldPrice ? '<span class="pcard__sale">Sale</span>' : ''}
-      <img src="${productImg(p)}" alt="${p.name}" loading="lazy"${p.img ? ' class="is-photo"' : ''}>
-      ${p.img2 ? `<img class="is-photo pcard__alt" src="${productImg2(p)}" alt="${p.name}, second photo" loading="lazy">` : ''}
-      <span class="pcard__fav${isFav(p.id) ? ' on' : ''}" role="button" tabindex="0" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="Save ${p.name} to favorites">♥</span>
+      <img src="${productImg(p)}" alt="${escHtml(p.name)}" loading="lazy"${p.img || p.data ? ' class="is-photo"' : ''}>
+      ${p.img2 ? `<img class="is-photo pcard__alt" src="${productImg2(p)}" alt="${escHtml(p.name)}, second photo" loading="lazy">` : ''}
+      <span class="pcard__fav${isFav(p.id) ? ' on' : ''}" role="button" tabindex="0" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="Save ${escHtml(p.name)} to favorites">♥</span>
       <span class="pcard__quick">Quick view +</span>
     </span>
-    <span class="pcard__meta"><span class="pcard__name">${p.name}</span><span class="pcard__price">${p.oldPrice ? `<s>$${p.oldPrice}</s> ` : ''}$${p.price}</span></span>
+    <span class="pcard__meta"><span class="pcard__name">${escHtml(p.name)}</span><span class="pcard__price">${p.oldPrice ? `<s>$${p.oldPrice}</s> ` : ''}$${p.price}</span></span>
     ${p.maker ? `<span class="pcard__by">Designed by ${p.maker.n}</span>` : ''}
+    ${p.designer ? `<span class="pcard__by">Designed by ${escHtml(p.designer)}</span>` : ''}
     <span class="pcard__sub">${CATS[p.cat]} · Size ${p.size}</span>
   </button>`;
 document.addEventListener('click', e => {

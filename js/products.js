@@ -49,9 +49,13 @@ const PRODUCTS = [
     made: '1 jeans', story: 'Light-wash jeans with a loose wide leg, restored and finished by hand to give them a second life.' }
 ];
 // Las prendas con "img" usan esa foto; las demás usan el PNG recortado con su id.
-const productImg = p => 'img/marketplace/' + (p.img || p.id + '.webp');
+// Prendas de diseñadores (id "d-...") traen su foto en p.data
+const productImg = p => p.data || 'img/marketplace/' + (p.img || p.id + '.webp');
+// Todo texto escrito por usuarios se escapa antes de ponerlo en HTML
+const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const productImg2 = p => 'img/marketplace/' + p.img2;
-const CATS = { jackets: 'Jackets', tops: 'Tops', bottoms: 'Bottoms', dresses: 'Dresses' };
+const CATS = { jackets: 'Jackets', tops: 'Tops', bottoms: 'Bottoms', dresses: 'Dresses',
+  'Upcycled Clothing': 'Upcycled Clothing', 'Eco Accessories': 'Eco Accessories', 'Sustainable Fashion': 'Sustainable Fashion' };
 const findProduct = id => PRODUCTS.find(p => p.id === id);
 const CLOSET = [
   { id: 'chaqueta-hombros', name: 'Off-Shoulder Denim Jacket', type: 'Jacket', material: 'Denim', len: .56,

@@ -78,3 +78,12 @@
 @media (max-width: 600px) {
   .posts { grid-template-columns: 1fr; }
 }
+
+/* Comentarios (el lector queda sobre la página: el login y el aviso deben verse encima) */
+.comments { width: 100%; display: grid; gap: 16px; padding-top: 26px; border-top: 2px dashed rgba(203,27,3,.25); color: var(--tinta); }
+.comments form { display: grid; gap: 10px; justify-items: start; }
+.comments textarea { width: 100%; padding: 14px; border: 2px solid rgba(203,27,3,.3); border-radius: 16px; background: var(--papel); font: inherit; resize: vertical; }
+.comment { padding: 14px 0; border-bottom: 1px dashed rgba(203,27,3,.2); overflow-wrap: anywhere; }
+.comment small { margin-left: 8px; opacity: .65; }
+.comment p { margin: 6px 0; white-space: pre-line; }
+.comment__btn { margin: 4px 14px 0 0; border: 0; background: none; color: var(--azul); font-weight: 800; cursor: pointer; }

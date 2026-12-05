@@ -19,6 +19,11 @@ Cada prenda es única ("one of one"): se puede explorar el closet, comprar en el
 
 Extra: **kit de costura** (botón de aguja en el menú): permite coser, estampar y cortar sobre la página.
 
+## Cuentas y Firebase
+- Proyecto: `reeva-2a61c` (Authentication: correo y Google; Firestore con `firestore.rules`).
+- `profile.html`: perfil, prendas del diseñador, bocetos del cliente. `u.html`: perfil público.
+- `js/account.js` (login y roles), `js/community.js` (prendas publicadas y buscador), `js/comments.js` (blog).
+
 ## Estructura del proyecto
 
 ```
