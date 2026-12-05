@@ -302,3 +302,6 @@
 .public-main .empty,.public-main .state{margin:18px 0;padding:26px;border:1.5px dashed var(--line);border-radius:var(--r);text-align:center;color:#566b66;font-size:.9rem}
 .public-main .state a{color:var(--red);font-weight:700}
 .public-main .pubpiece{text-decoration:none}
+
+.go-back { display: inline-block; margin-bottom: 22px; padding: 10px 20px; border: 2px solid var(--rojo); border-radius: 999px; background: transparent; color: var(--rojo); font: inherit; font-weight: 800; cursor: pointer; }
+.go-back:hover { background: var(--rojo); color: var(--crema); }

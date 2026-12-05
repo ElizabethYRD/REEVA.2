@@ -2,7 +2,7 @@
 import { db } from "./firebase.js";
 import { doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-const main = document.getElementById("main");
+const main = document.getElementById("content");
 
 /* Everything below comes from other users: it is only ever inserted with textContent / safe attributes */
 function el(tag, cls, text) {

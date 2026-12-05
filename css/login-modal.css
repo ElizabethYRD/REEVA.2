@@ -210,3 +210,8 @@
 .user-menu[hidden], .user-menu [hidden] { display: none; }
 .user-menu__role { font-weight: 800; color: var(--azul); font-size: .8rem; }
 .user-menu a, .user-menu button { border: 0; background: none; text-align: left; font: inherit; font-weight: 800; color: var(--rojo); text-decoration: none; cursor: pointer; }
+
+/* Ver / ocultar contraseña */
+.pass-field { position: relative; display: block; }
+.login-modal__form .pass-field input { padding-right: 70px; }
+.pass-field button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #2c7f99; font: inherit; font-weight: 700; cursor: pointer; }

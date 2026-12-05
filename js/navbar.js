@@ -89,9 +89,12 @@ loginOverlay.innerHTML = `
 
       <label>
         Password
-        <input id="modalPassword" type="password"
-          placeholder="Enter your password" minlength="6"
-          autocomplete="current-password" required>
+        <span class="pass-field">
+          <input id="modalPassword" type="password"
+            placeholder="Enter your password" minlength="6"
+            autocomplete="current-password" required>
+          <button type="button" id="modalEye" aria-pressed="false">Show</button>
+        </span>
       </label>
 
       <button type="submit" class="login-modal__submit" id="modalSubmit">

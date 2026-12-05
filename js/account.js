@@ -21,7 +21,7 @@ function setMode(mode) {
   $("modalNameWrap").hidden = !registering;
   $("modalRoleWrap").hidden = !extra;
   $("modalStudioWrap").hidden = !(extra && picked() === "designer");
-  emailFields.forEach(i => { i.parentElement.hidden = choosingRole; i.disabled = choosingRole; });
+  emailFields.forEach(i => { i.closest("label").hidden = choosingRole; i.disabled = choosingRole; });
   for (const sel of [".login-modal__tabs", ".login-modal__google", ".login-modal__divider"])
     overlay.querySelector(sel).hidden = choosingRole;
   $("modalLoginTab").classList.toggle("active", mode === "login");
@@ -34,8 +34,16 @@ function setMode(mode) {
   message.textContent = "";
 }
 
+function showPassword(show) {
+  $("modalPassword").type = show ? "text" : "password";
+  $("modalEye").textContent = show ? "Hide" : "Show";
+  $("modalEye").setAttribute("aria-pressed", show);
+}
+$("modalEye").addEventListener("click", () => showPassword($("modalPassword").type === "password"));
+
 function open(mode = "login") {
   form.reset();
+  showPassword(false);
   setMode(mode);
   overlay.hidden = false;
   document.body.style.overflow = "hidden";

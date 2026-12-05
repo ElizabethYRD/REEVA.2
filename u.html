@@ -26,7 +26,8 @@
 </head>
 <body data-page="public">
 <main class="page public-main" id="main">
-  <p class="state" id="state">Loading profile...</p>
+  <button type="button" class="go-back" onclick="history.length > 1 ? history.back() : location.assign('index.html')">&larr; Back</button>
+  <div id="content"><p class="state" id="state">Loading profile...</p></div>
 </main>
 
   <script src="js/products.js"></script>
