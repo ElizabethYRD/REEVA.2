@@ -36,7 +36,7 @@ function setMode(mode) {
 
 function showPassword(show) {
   $("modalPassword").type = show ? "text" : "password";
-  $("modalEye").textContent = show ? "Hide" : "Show";
+  $("modalEye").setAttribute("aria-label", show ? "Hide password" : "Show password");
   $("modalEye").setAttribute("aria-pressed", show);
 }
 $("modalEye").addEventListener("click", () => showPassword($("modalPassword").type === "password"));

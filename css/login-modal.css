@@ -215,3 +215,6 @@
 .pass-field { position: relative; display: block; }
 .login-modal__form .pass-field input { padding-right: 70px; }
 .pass-field button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #2c7f99; font: inherit; font-weight: 700; cursor: pointer; }
+.pass-field button { display: grid; place-items: center; padding: 6px; }
+.pass-field svg { width: 22px; height: 22px; }
+.pass-field button[aria-pressed="false"] .eye-slash { display: none; }
